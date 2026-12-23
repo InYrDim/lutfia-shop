@@ -52,7 +52,8 @@ function yakin_(ui, judul, teks) { return ui.alert(judul, teks, ui.ButtonSet.YES
 
 function menuTautan() {
   const ui = SpreadsheetApp.getUi();
-  jendela_(ui, 'Buka toko dan admin', 'tautan', { toko: alamatToko_() }, 300);
+  const aplikasi = alamatAplikasi_();
+  jendela_(ui, 'Buka toko dan admin', 'tautan', { toko: alamatToko_(), admin: aplikasi && aplikasi + '?hal=admin' }, 300);
 }
 
 function menuRingkasan() {

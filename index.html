@@ -6,136 +6,65 @@
 <title>Lutfia Shop | Alat rumah tangga, kebutuhan harian, kosmetik, dekorasi</title>
 <meta name="description" content="Alat rumah tangga, kebutuhan harian seperti minyak dan kelapa, kosmetik, dan dekorasi rumah di Jalan Kartini, Timika.">
 <meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Lutfia Shop">
+<meta property="og:description" content="Untuk rumah, dapur, dan kamu. Jalan Kartini, Timika.">
+<meta property="og:image" content="https://lutfiashop.web.id/assets/logo/profil.png">
+<meta property="og:url" content="https://lutfiashop.web.id/">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/logo/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/profil.png">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" href="assets/fonts/gabarito-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://script.google.com">
+<style>
+/* Toko berjalan di Apps Script; halaman ini hanya membingkainya, supaya pemberitahuan Google tidak tampil. */
+html, body { height: 100%; margin: 0; overflow: hidden; background: #fff; }
+.logo { position: fixed; inset: 0; margin: auto; width: min(60vw, 15rem); height: auto; }
+iframe { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; }
+.bantu { position: fixed; inset: auto 1rem 1rem; max-width: 26rem; margin-inline: auto; box-sizing: border-box; padding: 1rem 1.25rem; border-radius: 1.25rem; background: #FFF0F5; color: #5E1B39; font: 1rem/1.5 system-ui, sans-serif; }
+.bantu[hidden] { display: none; }
+.bantu p { margin: 0 0 .75rem; }
+.bantu button, .bantu a { display: inline-block; box-sizing: border-box; min-height: 2.75rem; padding: .6rem 1.1rem; border: 0; border-radius: 1.5rem; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.bantu button { background: #F9B3C8; }
+.bantu :focus-visible { outline: 3px solid #5E1B39; outline-offset: 2px; }
+</style>
 </head>
 <body>
-<a class="lewati" href="#barang">Langsung ke daftar barang</a>
-
-<header class="kepala">
-  <a class="merek" href="#atas"><img src="assets/logo/logo.svg" alt="Lutfia Shop" width="4100" height="725"></a>
-  <nav aria-label="Kategori">
-    <a href="#barang" data-kat="rumah">Alat rumah tangga</a>
-    <a href="#barang" data-kat="dapur">Kebutuhan harian</a>
-    <a href="#barang" data-kat="kosmetik">Kosmetik</a>
-    <a href="#barang" data-kat="dekor">Dekorasi rumah</a>
-    <a href="#paket">Paket</a>
-  </nav>
-  <button class="tas" type="button" id="buka-tas">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg>
-    <span class="tas-kata">Keranjang</span> <span class="jumlah" id="jumlah">0</span>
-  </button>
-</header>
-
-<main id="atas">
-  <section class="lembar" aria-labelledby="judul">
-    <div class="pita">
-      <div class="pita-isi">
-        <div class="pesan">
-          <h1 id="judul">Untuk rumah, dapur, dan kamu.</h1>
-          <p>Alat rumah tangga, kebutuhan harian, kosmetik, dan dekorasi dalam satu keranjang. Pengiriman hanya ke <span class="wilayah">Timika</span>.</p>
-        </div>
-        <div class="label" id="label" aria-live="polite">
-          <svg class="simpul" viewBox="0 0 160 88" aria-hidden="true"><path d="M74 44 46 84l15-4 8 8 19-38zM86 44l28 40-15-4-8 8-19-38z" fill="#C93B72"/><path d="M80 24 24 3Q8-2 8 14v40q0 16 16 11l56-17z" fill="#E8719A"/><path d="M68 32 30 20q-8-2-8 6v16q0 8 8 6l38-7z" fill="#C93B72"/><g transform="matrix(-1 0 0 1 160 0)"><path d="M80 24 24 3Q8-2 8 14v40q0 16 16 11l56-17z" fill="#E8719A"/><path d="M68 32 30 20q-8-2-8 6v16q0 8 8 6l38-7z" fill="#C93B72"/></g><rect x="65" y="18" width="30" height="36" rx="8" fill="#F08CAE"/></svg>
-          <div class="label-gambar" id="label-gambar"></div>
-          <div class="label-teks">
-            <h2 id="label-nama"></h2>
-            <p class="harga" id="label-harga"></p>
-          </div>
-          <button class="tombol" type="button" id="label-beli">Masukkan keranjang</button>
-        </div>
-      </div>
-    </div>
-    <ul class="motif" id="motif" aria-label="Barang unggulan"></ul>
-  </section>
-
-  <section class="barang" id="barang" aria-labelledby="judul-barang">
-    <div class="barang-kepala">
-      <h2 id="judul-barang">Semua barang</h2>
-      <p class="contoh">Prototipe: produk dan harga contoh, foto dari Unsplash.</p>
-    </div>
-    <div class="alat">
-      <div class="saring" id="saring" role="group" aria-label="Saring kategori">
-        <button type="button" data-kat="semua" aria-pressed="true">Semua</button>
-        <button type="button" data-kat="rumah" aria-pressed="false">Alat rumah tangga</button>
-        <button type="button" data-kat="dapur" aria-pressed="false">Kebutuhan harian</button>
-        <button type="button" data-kat="kosmetik" aria-pressed="false">Kosmetik</button>
-        <button type="button" data-kat="dekor" aria-pressed="false">Dekorasi rumah</button>
-      </div>
-      <label class="cari"><span class="sr">Cari barang</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>
-        <input type="search" id="cari" placeholder="Cari barang" autocomplete="off">
-      </label>
-      <label class="urut"><span>Urutkan</span>
-        <select id="urut">
-          <option value="pilihan">Pilihan toko</option>
-          <option value="murah">Harga terendah</option>
-          <option value="mahal">Harga tertinggi</option>
-        </select>
-      </label>
-    </div>
-    <p class="sr" id="hasil" role="status"></p>
-    <ul class="kisi" id="kisi"></ul>
-    <div class="kosong" id="kosong" hidden>
-      <h3>Barang itu belum ada</h3>
-      <p>Coba kata lain, atau lihat semua barang lagi.</p>
-      <button class="tombol" type="button" id="reset">Tampilkan semua barang</button>
-    </div>
-  </section>
-
-  <section class="paduan" id="paket" aria-labelledby="judul-paduan">
-    <h2 id="judul-paduan">Paket isi tiga</h2>
-    <p class="paduan-ket">Tiga barang yang cocok dipakai bersama, masuk keranjang sekali ketuk. Harganya sama dengan membeli satu per satu.</p>
-    <div class="daftar-set" id="daftar-paduan"></div>
-  </section>
-</main>
-
-<footer class="kaki">
-  <img class="kaki-nama" src="assets/logo/logo.svg" alt="Lutfia Shop" width="4100" height="725" loading="lazy">
-  <div class="kaki-isi">
-    <p>Alat rumah tangga, kebutuhan harian, kosmetik, dan dekorasi rumah.</p>
-    <dl>
-      <div><dt>Alamat toko</dt><dd>Jalan Kartini, Timika</dd></div>
-      <div><dt>WhatsApp</dt><dd>Nomor belum diisi</dd></div>
-      <div><dt>Instagram</dt><dd>Akun belum diisi</dd></div>
-      <div><dt>Pengiriman</dt><dd>Hanya ke <span class="wilayah">Timika</span></dd><dd>Ongkos kirim belum diisi</dd></div>
-    </dl>
-    <a href="#atas">Kembali ke atas</a>
-  </div>
-</footer>
-
-<dialog class="rinci" id="rinci" aria-labelledby="rinci-nama" closedby="any">
-  <div class="rinci-gambar" id="rinci-gambar"></div>
-  <div class="rinci-teks">
-    <h2 id="rinci-nama"></h2>
-    <p class="harga" id="rinci-harga"></p>
-    <p id="rinci-desk"></p>
-    <p class="kategori" id="rinci-kat"></p>
-    <p class="kategori">Dikirim hanya ke <span class="wilayah">Timika</span></p>
-    <div class="beli">
-      <div class="hitung" role="group" aria-label="Jumlah">
-        <button type="button" id="kurang" aria-label="Kurangi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-        <output id="banyak">1</output>
-        <button type="button" id="tambah" aria-label="Tambah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
-      </div>
-      <button class="tombol" type="button" id="rinci-beli" autofocus>Masukkan keranjang</button>
-    </div>
-  </div>
-  <form method="dialog"><button class="tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
-</dialog>
-
-<dialog class="keranjang" id="keranjang" aria-labelledby="keranjang-judul" closedby="any">
-  <div class="keranjang-kepala">
-    <h2 id="keranjang-judul" tabindex="-1">Keranjang</h2>
-    <form method="dialog"><button class="tutup" aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
-  </div>
-  <div class="keranjang-isi" id="keranjang-isi"></div>
-</dialog>
-
-<script src="products.js"></script>
-<script src="app.js"></script>
+<img class="logo" src="assets/logo/logo.svg" alt="" width="4100" height="725">
+<iframe id="bingkai" src="https://script.google.com/macros/s/AKfycby7RrvuQPYj9B7kt2_0TsbCR4AbldSic0MHkFxQtUygYpEQisIrI4RMNLDMOjnwPtxZ/exec" title="Toko Lutfia Shop"></iframe>
+<div class="bantu" id="bantu" role="status" hidden>
+  <p>Toko belum terbuka. Periksa internet, lalu muat ulang.</p>
+  <button type="button" id="ulang">Muat ulang</button>
+  <a href="https://script.google.com/macros/s/AKfycby7RrvuQPYj9B7kt2_0TsbCR4AbldSic0MHkFxQtUygYpEQisIrI4RMNLDMOjnwPtxZ/exec">Buka langsung</a>
+</div>
+<script>
+/* Google kadang menjawab dengan halaman galat, dan isi bingkai tidak bisa dibaca dari sini.
+   Jadi toko mengirim kabar saat sudah terbuka; tanpa kabar itu, bantuan ditampilkan. */
+const bingkai = document.getElementById('bingkai');
+const bantu = document.getElementById('bantu');
+let jeda;
+function tunggu(detik) {
+  clearTimeout(jeda);
+  jeda = setTimeout(() => { bantu.hidden = false; }, detik * 1000);
+}
+function dariToko(asal) {
+  try {
+    const u = new URL(asal);
+    return u.protocol === 'https:' && u.hostname.endsWith('.googleusercontent.com');
+  } catch { return false; }
+}
+let terbuka = false;
+addEventListener('message', (e) => {
+  if (e.data !== 'lutfia-terbuka' || !dariToko(e.origin)) return;
+  terbuka = true;
+  clearTimeout(jeda);
+  bantu.hidden = true;
+});
+bingkai.addEventListener('load', () => { if (!terbuka) tunggu(6); });
+document.getElementById('ulang').addEventListener('click', () => {
+  bantu.hidden = true;
+  tunggu(25);
+  bingkai.src = bingkai.src;
+});
+tunggu(25);
+</script>
 </body>
 </html>

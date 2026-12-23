@@ -131,7 +131,7 @@ export function buatGas({ jam = () => new Date() } = {}) {
   }
 
   const keluaran = (isi) => {
-    const o = { isi, judul: '', setWidth: () => o, setHeight: () => o, getContent: () => isi, setTitle(t) { o.judul = t; return o; }, addMetaTag: () => o, setFaviconUrl: () => o };
+    const o = { isi, judul: '', setWidth: () => o, setHeight: () => o, getContent: () => isi, setTitle(t) { o.judul = t; return o; }, addMetaTag: () => o, setFaviconUrl: () => o, bingkai: 'DEFAULT', setXFrameOptionsMode(m) { if (!m) throw new Error('Mode bingkai kosong.'); o.bingkai = m; return o; } };
     return o;
   };
 
@@ -189,6 +189,7 @@ export function buatGas({ jam = () => new Date() } = {}) {
     },
     ScriptApp: { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/CONTOH/exec' }) },
     HtmlService: {
+      XFrameOptionsMode: { ALLOWALL: 'ALLOWALL', DEFAULT: 'DEFAULT' },
       /* Google membuang komentar dari berkas HTML, termasuk komentar di dalam skrip. */
       createHtmlOutputFromFile: (n) => keluaran(fs.readFileSync(path.join(FOLDER, `${n}.html`), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')),
       createHtmlOutput: keluaran,

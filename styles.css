@@ -193,7 +193,7 @@ dialog[open]::backdrop { opacity: 1; }
 .hitung button:disabled { opacity: .4; cursor: not-allowed; }
 .hitung output { min-width: 1.75rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.keranjang { margin: 0 0 0 auto; width: min(29rem, 100vw); height: 100dvh; max-height: none; max-width: none; border-radius: 2rem 0 0 2rem; transform: translateX(100%); transition: transform .45s var(--keluar), display .45s, overlay .45s; transition-behavior: allow-discrete; }
+.keranjang { margin: 0 0 0 auto; width: min(29rem, 100%); height: 100dvh; max-height: none; max-width: none; border-radius: 2rem 0 0 2rem; transform: translateX(100%); transition: transform .45s var(--keluar), display .45s, overlay .45s; transition-behavior: allow-discrete; }
 .keranjang[open] { display: flex; flex-direction: column; transform: none; }
 @starting-style {
   dialog[open]::backdrop { opacity: 0; }

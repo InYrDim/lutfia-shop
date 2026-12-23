@@ -45,6 +45,13 @@ test('halaman memuat data awal dan tidak bisa ditembus lewat nama produk', () =>
   assert.ok(!gas.konteks.doGet({ parameter: { hal: 'admin' } }).getContent().includes('"wilayah":'));
 });
 
+test('hanya halaman toko yang boleh dibingkai situs lain; admin tidak', () => {
+  const { gas } = siap();
+  const bingkai = (hal) => gas.konteks.doGet({ parameter: hal ? { hal } : {} }).bingkai;
+  assert.equal(bingkai(), 'ALLOWALL');
+  assert.equal(bingkai('admin'), 'DEFAULT');
+});
+
 test('pesanan ditolak selama nomor WhatsApp toko kosong', () => {
   const { gas } = siap({ wa: '' });
   assert.throws(() => gas.panggil('buatPesanan', pesanan()), /belum menerima pesanan/i);

@@ -4,9 +4,12 @@ function adminAwal_() {
   return { pengaturan: bacaPengaturan_(), produk: bacaProduk_(), kategori: KATEGORI_, status: STATUS_, urlToko: alamatToko_() };
 }
 
-/** URL_TOKO_ ditulis build.mjs dari ID deployment. getUrl() kadang mengembalikan alamat uji yang butuh login. */
-function alamatToko_() {
-  if (URL_TOKO_) return URL_TOKO_;
+/** Alamat yang dibagikan ke pembeli: halaman coating bila ada, atau langsung ke Apps Script. */
+function alamatToko_() { return URL_COATING_ || alamatAplikasi_(); }
+
+/** URL_APLIKASI_ ditulis build.mjs. getUrl() hanya cadangan, karena kadang berisi alamat uji yang butuh login. */
+function alamatAplikasi_() {
+  if (URL_APLIKASI_) return URL_APLIKASI_;
   try { return ScriptApp.getService().getUrl() || ''; } catch (e) { return ''; }
 }
 

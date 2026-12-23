@@ -109,6 +109,13 @@ test('jendela menu aman dari isi tabel yang berbahaya', () => {
   assert.ok(!gas.jalankanMenu('menuPesananWhatsapp').jendela.html.includes('</script><script>alert(1)'));
 });
 
+test('tautan: admin dibuka langsung di Apps Script, bukan lewat halaman coating', () => {
+  const { gas } = siap();
+  const { isi } = dataJendela(gas.jalankanMenu('menuTautan'));
+  assert.ok(isi.toko.startsWith('https://'));
+  assert.match(isi.admin, /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec\?hal=admin$/);
+});
+
 test('paket: baris lama mendapat id, lalu tambah, ubah, hapus', () => {
   const { gas, admin } = siap();
   const awal = dataJendela(gas.jalankanMenu('menuPaket')).isi.paket;

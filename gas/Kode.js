@@ -1,7 +1,7 @@
 /* Pintu masuk web app.
    Setiap fungsi yang namanya tidak berakhiran "_" bisa dipanggil siapa pun yang membuka toko. */
 
-const IKON_ = 'https://inyrdim.github.io/lutfia-shop/assets/logo/profil.png';
+const IKON_ = 'https://raw.githubusercontent.com/InYrDim/lutfia-shop/main/assets/logo/profil.png';
 
 /** Toko di /exec, admin di /exec?hal=admin. */
 function doGet(e) {
@@ -19,6 +19,9 @@ function doGet(e) {
     }
   }
   const keluaran = HtmlService.createHtmlOutput(html).setTitle(judul).addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  /* Toko tampil di dalam halaman coating (index.html di GitHub Pages). Admin tidak boleh dibingkai, supaya tombolnya
+     tidak bisa diklik lewat halaman tipuan. */
+  if (!admin) keluaran.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   try { keluaran.setFaviconUrl(IKON_); } catch (err) { /* tanpa ikon, halaman tetap tampil */ }
   return keluaran;
 }

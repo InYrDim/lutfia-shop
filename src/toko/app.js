@@ -316,3 +316,6 @@ $('daftar-paduan').addEventListener('click', (e) => {
 /* Penanda yang tidak terganti berarti server gagal membaca data saat halaman dibuat. */
 if (typeof DATA_AWAL === 'object') terapkan(DATA_AWAL);
 else muat();
+
+/* Memberi tahu halaman coating di GitHub Pages bahwa toko sudah terbuka. Isinya bukan rahasia. */
+if (top !== window) top.postMessage('lutfia-terbuka', '*');

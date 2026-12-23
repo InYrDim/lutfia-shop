@@ -9,7 +9,7 @@
 web
 
 ## Stack
-Google Apps Script, dengan Google Spreadsheet sebagai database dan Google Drive untuk foto (permintaan pemilik). HTML/CSS/JS tanpa framework, digabung oleh `build.mjs`. Prototipe statis masih ada di GitHub Pages.
+Google Apps Script, dengan Google Spreadsheet sebagai database dan Google Drive untuk foto (permintaan pemilik). HTML/CSS/JS tanpa framework, digabung oleh `build.mjs`. Pembeli membukanya di lutfiashop.web.id, halaman coating di GitHub Pages. Prototipe statis dipindah ke `prototipe/`.
 
 ## Users
 Pembeli utama adalah wanita. **[asumsi]** Berbahasa Indonesia, berbelanja terutama dari ponsel di waktu senggang, untuk diri sendiri dan rumahnya.

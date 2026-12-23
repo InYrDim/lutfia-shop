@@ -40,8 +40,10 @@ function rakit(halaman) {
 }
 
 tulis('DataContoh.js', `/* Dibuat oleh build.mjs dari products.js. Jangan diubah di sini. */\nconst DATA_CONTOH_ = ${JSON.stringify(dataAwal, null, 1)};\n`);
-/* Alamat toko untuk menu dan tautan "Lihat toko". Kosong sampai deploy pertama. */
+/* Alamat untuk menu dan tautan "Lihat toko". Alamat aplikasi kosong sampai deploy pertama. */
 const berkasAtur = path.join(akar, 'gas.config.json');
-const deployment = fs.existsSync(berkasAtur) ? JSON.parse(fs.readFileSync(berkasAtur, 'utf8')).deploymentId : '';
-tulis('Alamat.js', `/* Dibuat oleh build.mjs dari gas.config.json. Jangan diubah di sini. */\nconst URL_TOKO_ = ${JSON.stringify(deployment ? `https://script.google.com/macros/s/${deployment}/exec` : '')};\n`);
+const { deploymentId = '', coatingUrl = '' } = fs.existsSync(berkasAtur) ? JSON.parse(fs.readFileSync(berkasAtur, 'utf8')) : {};
+const aplikasi = deploymentId && `https://script.google.com/macros/s/${deploymentId}/exec`;
+tulis('Alamat.js', `/* Dibuat oleh build.mjs dari gas.config.json. Jangan diubah di sini. */\nconst URL_APLIKASI_ = ${JSON.stringify(aplikasi)};\nconst URL_COATING_ = ${JSON.stringify(coatingUrl)};\n`);
+if (coatingUrl && !baca('index.html').includes(aplikasi)) console.warn('PERINGATAN: index.html masih menuju deployment lain. Ganti alamat /exec di sana.');
 for (const [halaman, keluaran] of [['toko', 'index.html'], ['admin', 'admin.html'], ['menu', 'menu.html']]) tulis(keluaran, rakit(halaman));

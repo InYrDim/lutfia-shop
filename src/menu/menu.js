@@ -24,8 +24,8 @@ const JENDELA = {
   tautan() {
     const baris = (id, nama, url) => `<div class="tautan-baris"><label for="${id}">${nama}</label><input id="${id}" readonly value="${aman(url)}">
       <button class="tombol kedua" type="button" data-salin="${id}">Salin</button><a class="tombol" href="${aman(url)}" target="_blank" rel="noopener">Buka</a></div>`;
-    wadah.innerHTML = isi.toko
-      ? `${baris('t-toko', 'Toko, untuk dibagikan ke pembeli', isi.toko)}${baris('t-admin', 'Admin, hanya untukmu', `${isi.toko}?hal=admin`)}`
+    wadah.innerHTML = isi.admin
+      ? `${baris('t-toko', 'Toko, untuk dibagikan ke pembeli', isi.toko)}${baris('t-admin', 'Admin, hanya untukmu', isi.admin)}`
       : '<p class="galat">Alamat toko belum diketahui. Deploy toko sekali lagi, lalu buka menu ini.</p>';
     wadah.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-salin]');
