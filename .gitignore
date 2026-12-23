@@ -1,0 +1,7 @@
+# Arsip percobaan desain dan tangkapan layar
+.impeccable/
+.claude/settings.local.json
+.env*
+node_modules/
+.DS_Store
+Thumbs.db

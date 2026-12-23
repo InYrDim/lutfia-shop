@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "toko", "runtimeExecutable": "npx", "runtimeArgs": ["-y", "http-server", ".", "-p", "4173", "-c-1", "-a", "127.0.0.1"], "port": 4173 } ] }
