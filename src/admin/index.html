@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Lutfia Shop</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="src/admin/admin.css">
+</head>
+<body>
+<main class="masuk" id="masuk" hidden>
+  <form class="masuk-kotak" id="masuk-form" aria-labelledby="masuk-judul">
+    <img src="assets/logo/logo.svg" alt="Lutfia Shop" width="4100" height="725">
+    <h1 id="masuk-judul">Masuk admin</h1>
+    <div class="isian">
+      <label for="sandi">Kata sandi</label>
+      <div class="sandi">
+        <input id="sandi" name="sandi" type="password" autocomplete="current-password" maxlength="200" required>
+        <button type="button" id="lihat-sandi" aria-pressed="false">Lihat</button>
+      </div>
+      <p class="bantuan">Lupa? Buka spreadsheet toko, menu Lutfia Shop, lalu buat kata sandi baru.</p>
+    </div>
+    <p class="galat" id="masuk-galat" role="alert" hidden></p>
+    <button class="tombol lebar" id="masuk-tombol">Masuk</button>
+  </form>
+</main>
+
+<div class="adm" id="adm" hidden>
+  <header class="adm-kepala">
+    <img src="assets/logo/lambang.svg" alt="Lutfia Shop" width="44" height="44">
+    <nav class="adm-nav" aria-label="Bagian admin">
+      <button type="button" data-bagian="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Dashboard</span></button>
+      <button type="button" data-bagian="pesanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><span>Pesanan</span><b class="hitungan" id="nav-baru" hidden></b></button>
+      <button type="button" data-bagian="produk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Produk</span></button>
+      <button type="button" data-bagian="pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Pengaturan</span></button>
+    </nav>
+    <div class="adm-samping">
+      <a id="lihat-toko" target="_blank" rel="noopener" hidden>Lihat toko</a>
+      <button class="teks" type="button" id="keluar">Keluar</button>
+    </div>
+  </header>
+
+  <main class="adm-isi">
+    <p class="galat ada-aksi" id="kabar" role="alert" hidden><span id="kabar-teks"></span><button class="teks" type="button" id="kabar-aksi"></button></p>
+
+    <section id="b-dashboard" aria-labelledby="j-dashboard" hidden>
+      <div class="bagian-kepala">
+        <h1 id="j-dashboard" tabindex="-1">Penjualan</h1>
+        <div class="chip-deret" id="rentang" role="group" aria-label="Rentang waktu">
+          <button class="chip" type="button" data-hari="7" aria-pressed="false">7 hari</button>
+          <button class="chip" type="button" data-hari="30" aria-pressed="true">30 hari</button>
+          <button class="chip" type="button" data-hari="90" aria-pressed="false">90 hari</button>
+        </div>
+      </div>
+      <div id="dash" aria-live="polite"></div>
+    </section>
+
+    <section id="b-pesanan" aria-labelledby="j-pesanan" hidden>
+      <div class="bagian-kepala">
+        <h1 id="j-pesanan" tabindex="-1">Pesanan</h1>
+        <button class="teks" type="button" id="pesanan-segar">Muat ulang</button>
+      </div>
+      <div class="chip-deret" id="saring-status" role="group" aria-label="Saring status"></div>
+      <div id="daftar-pesanan"></div>
+      <button class="tombol kedua" type="button" id="pesanan-lagi" hidden>Tampilkan pesanan lama</button>
+    </section>
+
+    <section id="b-produk" aria-labelledby="j-produk" hidden>
+      <div class="bagian-kepala">
+        <h1 id="j-produk" tabindex="-1">Produk</h1>
+        <button class="tombol" type="button" id="produk-baru">Tambah barang</button>
+      </div>
+      <div class="produk-alat">
+        <input type="search" id="produk-cari" placeholder="Cari barang" aria-label="Cari barang" autocomplete="off">
+        <select id="produk-kat" aria-label="Kategori"></select>
+      </div>
+      <p class="bantuan" id="produk-hasil" role="status"></p>
+      <ul class="produk-daftar" id="produk-daftar"></ul>
+    </section>
+
+    <section id="b-pengaturan" aria-labelledby="j-pengaturan" hidden>
+      <div class="bagian-kepala"><h1 id="j-pengaturan" tabindex="-1">Pengaturan toko</h1></div>
+      <!-- sisip: src/bersama/pengaturan.html -->
+    </section>
+  </main>
+</div>
+
+<dialog class="lembar-form" id="produk-dialog" aria-labelledby="pd-judul">
+  <form class="formulir" id="produk-form" aria-labelledby="pd-judul">
+    <div class="lembar-kepala">
+      <h2 id="pd-judul"></h2>
+      <button class="tutup" type="button" id="pd-tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="foto-isian">
+      <div class="foto-lihat" id="pd-foto"></div>
+      <div>
+        <label class="tombol kedua" for="pd-berkas" id="pd-berkas-label">Pilih foto</label>
+        <input class="sr" type="file" id="pd-berkas" accept="image/jpeg,image/png,image/webp" aria-describedby="pd-berkas-b">
+        <p class="bantuan" id="pd-berkas-b">Letakkan barang di tengah, karena foto dipotong persegi di toko.</p>
+      </div>
+    </div>
+    <div class="isian"><label for="pd-nama">Nama barang</label><input id="pd-nama" name="nama" maxlength="80" required></div>
+    <div class="dua">
+      <div class="isian"><label for="pd-harga">Harga (Rp)</label><input id="pd-harga" name="harga" inputmode="numeric" autocomplete="off" maxlength="13" required></div>
+      <div class="isian"><label for="pd-kat">Kategori</label><select id="pd-kat" name="kategori" required></select></div>
+    </div>
+    <div class="isian"><label for="pd-desk">Keterangan</label><textarea id="pd-desk" name="deskripsi" rows="3" maxlength="1000"></textarea></div>
+    <div class="pilih"><input type="checkbox" id="pd-tampil" name="tampil"><label for="pd-tampil">Tampilkan di toko</label></div>
+    <div class="pilih"><input type="checkbox" id="pd-unggulan" name="unggulan" aria-describedby="pd-ung-b"><label for="pd-unggulan">Jadikan unggulan</label></div>
+    <p class="bantuan" id="pd-ung-b">Enam unggulan pertama tampil di bagian depan toko.</p>
+    <p class="galat" id="pd-galat" role="alert" hidden></p>
+    <div class="lembar-aksi">
+      <button class="teks" type="button" id="pd-hapus">Hapus barang</button>
+      <button class="tombol" id="pd-simpan">Simpan barang</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="tanya" id="tanya" aria-labelledby="tanya-judul" aria-describedby="tanya-teks">
+  <h2 id="tanya-judul"></h2>
+  <p id="tanya-teks"></p>
+  <div class="lembar-aksi">
+    <button class="tombol kedua" type="button" id="tanya-batal" autofocus></button>
+    <button class="tombol" type="button" id="tanya-ya"></button>
+  </div>
+</dialog>
+
+<p class="sukses" id="sukses" role="status"></p>
+
+<script src="src/bersama/dasar.js"></script>
+<script src="src/bersama/pengaturan.js"></script>
+<script src="src/admin/admin.js"></script>
+</body>
+</html>

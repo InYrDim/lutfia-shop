@@ -1,0 +1,23 @@
+/* Jendela menu di spreadsheet. Judulnya ditampilkan Google di atas bingkai ini. */
+.jendela { padding: .75rem 1.5rem 1.5rem; }
+.jendela h2 { font-size: 1.35rem; }
+.jendela .formulir { max-width: none; }
+.jendela table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.jendela th, .jendela td { padding: .7rem .5rem .7rem 0; border-bottom: 1.5px solid var(--pita-tepi); text-align: right; }
+.jendela :is(th, td):first-child { text-align: left; font-weight: 500; }
+.jendela tr:last-child > * { border-bottom: 0; }
+.jendela thead th { font-weight: 600; }
+.jendela .besar { font-family: var(--judul); font-weight: 700; font-size: 1.2rem; }
+.kaki-jendela { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.kaki-jendela .kiri { margin-right: auto; }
+.tautan-baris { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .25rem .5rem; align-items: center; margin-bottom: 1.25rem; }
+.tautan-baris label { grid-column: 1 / -1; font-weight: 600; }
+.tautan-baris input { min-height: 3rem; min-width: 0; padding: .7rem .9rem; border: 1.5px solid #B45C7B; border-radius: .9rem; background: var(--lembut); text-overflow: ellipsis; }
+.butir { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1.5px solid var(--pita-tepi); }
+.butir:last-child { border-bottom: 0; }
+.butir > div { min-width: 0; overflow-wrap: anywhere; }
+.butir strong { display: block; font-weight: 600; }
+.butir .tombol { flex: none; }
+.butir .peringatan { color: var(--tinta); font-weight: 500; }
+.jendela .terlaris { padding: 0; }
+.bagian-jendela { margin-top: 1.5rem; }

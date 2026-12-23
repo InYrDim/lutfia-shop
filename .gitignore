@@ -5,3 +5,14 @@
 node_modules/
 .DS_Store
 Thumbs.db
+# Dirakit oleh build.mjs
+gas/index.html
+gas/admin.html
+gas/menu.html
+gas/Alamat.js
+gas/DataContoh.js
+# Tautan ke akun Google; repo ini publik
+.clasp.json
+gas.config.json
+.clasprc.json
+.gsapp/

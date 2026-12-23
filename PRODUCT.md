@@ -9,7 +9,7 @@
 web
 
 ## Stack
-delegated: HTML/CSS/JS statis tanpa build step, karena ini prototipe dan bisa di-host di mana saja. **[asumsi]**
+Google Apps Script, dengan Google Spreadsheet sebagai database dan Google Drive untuk foto (permintaan pemilik). HTML/CSS/JS tanpa framework, digabung oleh `build.mjs`. Prototipe statis masih ada di GitHub Pages.
 
 ## Users
 Pembeli utama adalah wanita. **[asumsi]** Berbahasa Indonesia, berbelanja terutama dari ponsel di waktu senggang, untuk diri sendiri dan rumahnya.
@@ -23,15 +23,17 @@ Kebutuhan rumah dan kebutuhan diri ada dalam satu toko dan satu keranjang.
 ## Capabilities and Constraints
 - Empat kategori: Alat Rumah Tangga, Kebutuhan Harian (nama dipilih pemilik), Kosmetik, Dekorasi Rumah. Pemilik menyebut minyak dan kelapa; beras, telur, dan bawang putih adalah contoh. **[asumsi]**
 - Pengiriman hanya di daerah tempat toko berada (keputusan pemilik). Toko di Jalan Kartini, Timika. Daerah kirim ditulis "Timika"; diatur di WILAYAH (products.js).
-- Tahap saat ini: prototipe. Belum ada backend, pembayaran, atau stok nyata.
-- Belum diputuskan: cara checkout (WhatsApp, marketplace, atau payment gateway), ongkos kirim, daftar produk.
+- Pesanan dicatat di toko, lalu pembeli melanjutkan ke WhatsApp toko untuk ongkos kirim dan pembayaran.
+- Admin dengan satu kata sandi: dashboard penjualan, pesanan, produk, dan pengaturan toko. Belum ada hitungan stok atau pembayaran otomatis.
+- Produk dan harga masih contoh sampai pemilik menggantinya lewat admin.
+- Belum diputuskan: besar ongkos kirim, daftar produk asli, nomor WhatsApp, akun Google tetap.
 
 ## Brand Commitments
 - Nama toko: "Lutfia Shop" (dikonfirmasi pemilik).
 - Binding dari pemilik: pink pastel sebagai warna aksen (diperjelas pemilik), halus, dan terang; menarik bagi wanita; tampilan tetap modern.
 
 ## Evidence on Hand
-Foto pada prototipe adalah foto stok Unsplash, bukan produk toko. Belum ada foto produk asli, logo, testimoni, harga, atau nomor kontak. Jangan mengarang testimoni, jumlah pelanggan, sertifikasi, atau janji pengiriman. Produk dan harga pada prototipe adalah contoh dan harus diberi label contoh.
+Foto pada prototipe adalah foto stok Unsplash, bukan produk toko. Belum ada foto produk asli, logo, testimoni, harga, atau nomor kontak. Jangan mengarang testimoni, jumlah pelanggan, sertifikasi, atau janji pengiriman. Produk dan harga awal di toko adalah contoh dan harus diberi label contoh.
 
 ## Product Principles
 - Ponsel lebih dulu: UI/UX harus nyaman di ponsel (permintaan pemilik).

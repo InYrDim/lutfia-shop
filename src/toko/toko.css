@@ -1,0 +1,10 @@
+/* Tambahan untuk toko yang terhubung ke server; tampilan dasarnya ada di styles.css. */
+[hidden] { display: none !important; }
+a.tombol { display: grid; place-items: center; text-align: center; text-decoration: none; }
+.tombol:disabled { opacity: .65; cursor: progress; }
+.galat { padding: .8rem 1rem; border-radius: .9rem; background: var(--lembut); border: 1.5px solid var(--tinta); font-weight: 500; }
+.tas-kosong.selesai { max-width: 22rem; }
+.nomor { font-family: var(--judul); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.tas-kosong.selesai .nomor { margin: .5rem 0 0; }
+.kaki dd { overflow-wrap: anywhere; }
+.ket h3, .label h2, .rinci h2, .baris strong { overflow-wrap: anywhere; }

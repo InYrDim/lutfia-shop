@@ -1,0 +1,18 @@
+<form class="formulir" id="atur-form" aria-label="Pengaturan toko">
+  <div class="isian"><label for="a-wa">Nomor WhatsApp toko</label>
+    <input id="a-wa" name="whatsapp" type="tel" inputmode="tel" maxlength="30" aria-describedby="a-wa-b">
+    <p class="bantuan" id="a-wa-b">Pesanan pembeli dikirim ke nomor ini. Bila kosong, toko tidak menerima pesanan.</p></div>
+  <div class="isian"><label for="a-nama">Nama toko</label>
+    <input id="a-nama" name="nama_toko" maxlength="60" required aria-describedby="a-nama-b">
+    <p class="bantuan" id="a-nama-b">Dipakai di pesan WhatsApp. Logo di halaman toko tidak ikut berubah.</p></div>
+  <div class="isian"><label for="a-alamat">Alamat toko</label><input id="a-alamat" name="alamat" maxlength="200"></div>
+  <div class="isian"><label for="a-ig">Instagram</label>
+    <input id="a-ig" name="instagram" maxlength="100" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="lutfia.shop"></div>
+  <div class="isian"><label for="a-wilayah">Daerah kirim</label><input id="a-wilayah" name="wilayah" maxlength="100" required></div>
+  <div class="isian"><label for="a-ongkir">Info ongkos kirim</label>
+    <input id="a-ongkir" name="info_ongkir" maxlength="200" aria-describedby="a-ongkir-b">
+    <p class="bantuan" id="a-ongkir-b">Bila kosong, toko menulis "Ongkos kirim dikonfirmasi lewat WhatsApp."</p></div>
+  <div class="pilih"><input type="checkbox" id="a-contoh" name="label_contoh"><label for="a-contoh">Tampilkan keterangan bahwa produk dan harga masih contoh</label></div>
+  <p class="galat" id="atur-galat" role="alert" hidden></p>
+  <button class="tombol" id="atur-simpan">Simpan pengaturan</button>
+</form>

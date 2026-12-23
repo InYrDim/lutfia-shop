@@ -1,0 +1,11 @@
+{
+  "name": "lutfia-shop",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "test": "node build.mjs && node --test tests/*.test.mjs"
+  }
+}
